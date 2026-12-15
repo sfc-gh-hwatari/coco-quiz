@@ -11,7 +11,7 @@ CREATE OR REPLACE NETWORK RULE COCO_QUIZ_DB.CONFIG.QUIZ_FEEDS_EGRESS
   VALUE_LIST = (
     'docs.snowflake.com', 'other-docs.snowflake.com', 'www.snowflake.com', 'quickstarts.snowflake.com',
     'aws.amazon.com', 'docs.aws.amazon.com',
-    'cloud.google.com',
+    'cloud.google.com', 'docs.cloud.google.com',
     'www.microsoft.com', 'learn.microsoft.com', 'azure.microsoft.com', 'techcommunity.microsoft.com',
     'docs.databricks.com', 'www.databricks.com',
     'docs.github.com', 'iceberg.apache.org', 'spark.apache.org', 'docs.getdbt.com', 'help.tableau.com', 'docs.streamlit.io'

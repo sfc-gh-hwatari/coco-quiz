@@ -10,13 +10,6 @@
       "keywords": []
     },
     {
-      "id": "snowflake-blog",
-      "vendor": "snowflake",
-      "kind": "feed",
-      "url": "https://www.snowflake.com/feed/",
-      "keywords": []
-    },
-    {
       "id": "aws-whats-new",
       "vendor": "aws",
       "kind": "feed",
@@ -27,7 +20,7 @@
       "id": "gcp-release-notes",
       "vendor": "gcp",
       "kind": "feed",
-      "url": "https://cloud.google.com/feeds/gcp-release-notes.xml",
+      "url": "https://docs.cloud.google.com/feeds/gcp-release-notes.xml",
       "keywords": ["BigQuery", "BigLake", "Dataflow", "Dataproc", "Dataplex", "Vertex AI", "Gemini", "Looker", "Pub/Sub", "Cloud Storage", "AlloyDB", "Spanner", "Cloud SQL", "Composer", "Datastream", "Analytics Hub", "IAM", "VPC", "Private Service Connect", "Agent"]
     },
     {
