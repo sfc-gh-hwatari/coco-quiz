@@ -1,0 +1,7 @@
+{"role":"user","content":[{"type":"text","internalOnly":true,"loggable":true,"text":"<system-reminder>injected rules</system-reminder>"},{"type":"text","loggable":true,"text":"Iceberg テーブルを外部エンジンから読むにはどうすればいいですか？<system-reminder>hidden</system-reminder>"}]}
+{"role":"assistant","status":"completed","schema_version":"v2","tags":{"inference_completed_on":1000,"model":"test"},"content":[{"type":"thinking","thinking":"..."},{"type":"text","text":"確認します。"},{"type":"tool_use","tool_use":{"name":"snowflake_sql_execute","input":{"sql":"SHOW ICEBERG TABLES IN DATABASE SALES_DB","description":"list"}}},{"type":"tool_result","tool_result":{"name":"snowflake_sql_execute","status":"success","content":[]}},{"type":"text","text":"結論: カタログ統合を使うと外部エンジンから参照できます。"}]}
+{"role":"user","content":[{"type":"permission_decision","permission_decision":{"decision":"allow"}}]}
+{"role":"assistant","status":"completed","schema_version":"v2","tags":{"inference_completed_on":1100},"content":[{"type":"tool_use","tool_use":{"name":"bash","input":{"command":"cortex search docs \"iceberg\""}}},{"type":"text","text":"補足: REST カタログ経由でも読めます。"}]}
+{"role":"user","content":[{"type":"text","loggable":true,"text":"ありがとう。料金はどうなりますか？"}]}
+{"role":"assistant","status":"completed","schema_version":"v2","tags":{"inference_completed_on":5000},"content":[{"type":"text","text":"ストレージとコンピュートが別々に課金されます。"}]}
+not json at all

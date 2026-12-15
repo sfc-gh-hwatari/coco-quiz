@@ -1,0 +1,16 @@
+{
+  "name": "CoCo 復習クイズ",
+  "short_name": "CoCo復習",
+  "description": "CoCo で調べたことと各クラウドの新機能を、毎日の小テストで復習するアプリ",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1f33",
+  "theme_color": "#11567F",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "user_agent": "Mozilla/5.0 (compatible; coco-quiz/1.0; +https://github.com/sfc-gh-hwatari/coco-quiz)",
+  "timeout_seconds": 30,
+  "sources": [
+    {
+      "id": "snowflake-release-notes",
+      "vendor": "snowflake",
+      "kind": "snowflake_release_cards",
+      "url": "https://docs.snowflake.com/en/release-notes/all-release-notes",
+      "keywords": []
+    },
+    {
+      "id": "snowflake-blog",
+      "vendor": "snowflake",
+      "kind": "feed",
+      "url": "https://www.snowflake.com/feed/",
+      "keywords": []
+    },
+    {
+      "id": "aws-whats-new",
+      "vendor": "aws",
+      "kind": "feed",
+      "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+      "keywords": ["Redshift", "S3", "Glue", "Athena", "EMR", "Lake Formation", "Kinesis", "MSK", "Kafka", "Bedrock", "SageMaker", "QuickSight", "DataZone", "Iceberg", "PrivateLink", "IAM", "Cognito", "Lambda", "Aurora", "RDS", "DynamoDB", "EventBridge", "DMS", "AppFlow", "OpenSearch", "Amazon Q", "Transfer Family", "VPC", "Step Functions", "Secrets Manager", "KMS"]
+    },
+    {
+      "id": "gcp-release-notes",
+      "vendor": "gcp",
+      "kind": "feed",
+      "url": "https://cloud.google.com/feeds/gcp-release-notes.xml",
+      "keywords": ["BigQuery", "BigLake", "Dataflow", "Dataproc", "Dataplex", "Vertex AI", "Gemini", "Looker", "Pub/Sub", "Cloud Storage", "AlloyDB", "Spanner", "Cloud SQL", "Composer", "Datastream", "Analytics Hub", "IAM", "VPC", "Private Service Connect", "Agent"]
+    },
+    {
+      "id": "azure-updates",
+      "vendor": "azure",
+      "kind": "feed",
+      "url": "https://www.microsoft.com/releasecommunications/api/v2/azure/rss",
+      "keywords": ["Fabric", "OneLake", "Synapse", "Databricks", "Data Factory", "Power BI", "OpenAI", "Foundry", "Purview", "Entra", "Private Link", "Blob Storage", "Data Lake", "Cosmos DB", "PostgreSQL", "SQL Database", "Event Hubs", "Logic Apps", "Functions", "Copilot", "AI Search", "Key Vault"]
+    },
+    {
+      "id": "databricks-release-notes",
+      "vendor": "databricks",
+      "kind": "feed",
+      "url": "https://docs.databricks.com/aws/en/feed.xml",
+      "keywords": []
+    }
+  ]
+}

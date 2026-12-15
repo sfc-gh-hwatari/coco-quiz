@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sfc-gh-hwatari.github.io/coco-quiz/schema/quiz.schema.json",
+  "title": "CoCo quiz candidate (one day)",
+  "description": "Written by the daily automation to /tmp/coco-quiz-work/candidate.json and checked by tools/publish.py before it is encrypted. publish.py assigns ids, so omit them.",
+  "type": "object",
+  "required": ["summary", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "Publication date in Asia/Tokyo. Defaults to today."
+    },
+    "summary": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": { "type": "string", "minLength": 5, "maxLength": 200 },
+      "description": "3-5 anonymised bullet points: what was learned or worked on since the last run."
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": { "$ref": "#/$defs/question" }
+    }
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "required": ["category", "origin", "type", "difficulty", "tags", "question", "choices", "answer", "explanation", "sources"],
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": ["snowflake", "snowflake-new", "aws", "gcp", "azure", "databricks", "other"]
+        },
+        "origin": {
+          "enum": ["history", "update", "review"],
+          "description": "history = from CoCo sessions, update = from release notes, review = an older topic asked from a new angle."
+        },
+        "type": {
+          "enum": ["single", "multi", "truefalse"]
+        },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "tags": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 1, "maxLength": 40 }
+        },
+        "question": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "description": "single/multi: 3-6 distinct choices. truefalse: exactly [\"正しい\", \"誤り\"]."
+        },
+        "answer": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 0 },
+          "description": "0-based indexes into choices. single/truefalse: exactly one. multi: two or more, but not all."
+        },
+        "explanation": { "type": "string", "minLength": 20, "maxLength": 1500 },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["title", "url"],
+            "additionalProperties": false,
+            "properties": {
+              "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+              "url": { "type": "string", "pattern": "^https://" }
+            }
+          }
+        },
+        "context": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Generalised link to the work that prompted the question (industry level, no names)."
+        }
+      }
+    }
+  }
+}

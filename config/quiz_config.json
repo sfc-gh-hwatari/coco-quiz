@@ -1,0 +1,57 @@
+{
+  "timezone": "Asia/Tokyo",
+  "questions_per_day": 10,
+  "mix": { "history": 6, "update": 3, "review": 1 },
+  "min_questions": 5,
+  "history": {
+    "initial_lookback_days": 7,
+    "max_lookback_days": 7,
+    "min_messages": 2,
+    "max_transcripts": 25,
+    "max_digest_chars": 80000,
+    "max_thread_chars": 6000,
+    "max_prompt_chars": 600,
+    "max_answer_chars": 1500,
+    "max_sql_per_turn": 3,
+    "max_sql_chars": 240,
+    "skip_title_patterns": ["日次アラート", "COCO_QUIZ", "復習クイズ日次"],
+    "skip_first_message_patterns": ["[COCO_QUIZ_DAILY]", "You are running unattended", "no_discovery_reminder: true"]
+  },
+  "updates": {
+    "min_lookback_days": 2,
+    "max_lookback_days": 7,
+    "max_items_per_source": 15,
+    "max_summary_chars": 500
+  },
+  "review": { "min_age_days": 7, "max_age_days": 30 },
+  "duplicate_threshold": 0.85,
+  "allowed_source_domains": [
+    "docs.snowflake.com",
+    "other-docs.snowflake.com",
+    "www.snowflake.com",
+    "quickstarts.snowflake.com",
+    "aws.amazon.com",
+    "docs.aws.amazon.com",
+    "cloud.google.com",
+    "learn.microsoft.com",
+    "azure.microsoft.com",
+    "www.microsoft.com",
+    "techcommunity.microsoft.com",
+    "docs.databricks.com",
+    "www.databricks.com",
+    "docs.github.com",
+    "iceberg.apache.org",
+    "spark.apache.org",
+    "docs.getdbt.com",
+    "help.tableau.com",
+    "docs.streamlit.io"
+  ],
+  "blocked_patterns": [
+    { "name": "email", "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}" },
+    { "name": "org_account_identifier", "regex": "\\b[a-z]{7}-[a-z]{2}\\d{5}\\b" },
+    { "name": "account_locator", "regex": "\\b[A-Z]{2}\\d{5}\\b" },
+    { "name": "long_number_id", "regex": "\\b\\d{10,}\\b" },
+    { "name": "employee_github_handle", "regex": "sfc-gh-[A-Za-z0-9]+" },
+    { "name": "nonpublic_marker", "regex": "(?i)private\\s*preview|プライベート\\s*プレビュー|\\bPrPr\\b|社外秘|社内限定|confidential|internal[\\s-]+only|\\bNDA\\b" }
+  ]
+}

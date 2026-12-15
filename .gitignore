@@ -1,0 +1,10 @@
+# Local-only material: never publish (customer names, secrets, plaintext quizzes)
+local/
+work/
+*.digest.md
+*.plain.json
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
