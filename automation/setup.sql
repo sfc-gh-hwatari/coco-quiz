@@ -27,7 +27,7 @@ CREATE OR REPLACE EXTERNAL ACCESS INTEGRATION COCO_QUIZ_FEEDS_EAI
 -- CREATE OR REPLACE SECRET COCO_QUIZ_DB.CONFIG.GITHUB_PAT
 --   TYPE = PASSWORD USERNAME = 'git' PASSWORD = '<fine-grained PAT: coco-quiz only, Contents read/write>';
 -- CREATE OR REPLACE SECRET COCO_QUIZ_DB.CONFIG.QUIZ_PASSPHRASE
---   TYPE = GENERIC_STRING SECRET_STRING = '<16+ characters; also kept in a password manager>';
+--   TYPE = GENERIC_STRING SECRET_STRING = '<12+ characters; also kept in a password manager>';
 -- CREATE OR REPLACE SECRET COCO_QUIZ_DB.CONFIG.QUIZ_DENYLIST
 --   TYPE = GENERIC_STRING SECRET_STRING = '<customer, person and project names, one per line>';
 -- Rotating QUIZ_PASSPHRASE makes publish.py refuse to run (crypto.json no longer matches) until data is re-keyed.

@@ -22,7 +22,7 @@ from common import DATA_DIR, load_json, save_json  # noqa: E402
 ITERATIONS = 600_000
 AAD_PREFIX = "coco-quiz:v1:"
 CHECK_TEXT = "coco-quiz-ok"
-MIN_PASSPHRASE_CHARS = 16
+MIN_PASSPHRASE_CHARS = 12
 
 
 class CryptoError(Exception):
