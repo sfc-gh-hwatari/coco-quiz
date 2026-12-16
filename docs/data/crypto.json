@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "kdf": "PBKDF2",
+  "hash": "SHA-256",
+  "iterations": 600000,
+  "salt": "9Huc1nOEGplj2uPfLHYhTw==",
+  "cipher": "AES-256-GCM",
+  "check": {
+    "v": 1,
+    "iv": "R9sjKV1wFFAszVoV",
+    "ct": "Rg2Ao/03FfxogQNuWHPl3SyPdmpINBlXCIBjBw=="
+  }
+}
