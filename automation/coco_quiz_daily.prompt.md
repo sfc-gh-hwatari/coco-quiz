@@ -5,37 +5,37 @@ You are running unattended in a Snowflake AGENT TASK; complete the task autonomo
 
 ## 固定値
 
-- リポジトリ: https://github.com/sfc-gh-hwatari/coco-quiz.git（ブランチ main。GitHub 認証はサンドボックスが自動で付与する）
+- リポジトリ: https://github.com/sfc-gh-hwatari/coco-quiz.git（ブランチ main。push の認証は手順1で設定する）
 - リポジトリの作業コピー: /tmp/coco-quiz
 - 非公開の作業ファイル: /tmp/coco-quiz-work（ここに置いたものは絶対にコミットしない）
 - 公開 URL: https://sfc-gh-hwatari.github.io/coco-quiz/
-- 環境変数 QUIZ_PASSPHRASE（暗号化用）、QUIZ_DENYLIST（禁止語）は注入済み
+- 環境変数 QUIZ_PASSPHRASE（暗号化用）、QUIZ_DENYLIST（禁止語）、GITHUB_PAT_TOKEN（push 用）は注入済み
 - 日付は Asia/Tokyo で数える。DATE=$(TZ=Asia/Tokyo date +%F)
 
 ## 絶対に守ること
 
-- QUIZ_PASSPHRASE と QUIZ_DENYLIST の値を表示・出力・ファイル保存しない。env / printenv / set を実行しない。
+- QUIZ_PASSPHRASE、QUIZ_DENYLIST、GITHUB_PAT_TOKEN の値を表示・出力・ファイル保存しない。env / printenv / set を実行しない。
 - コミットしてよいのは docs/data/ 配下だけ。digest・updates・candidate などの平文をリポジトリに置かない。
 - force push しない。main 以外のブランチを作らない。過去の docs/data/q/*.enc を手で編集・削除しない。
 - Snowflake に書き込む SQL を実行しない。
 
 ## 手順
 
-1. 準備
+1. 準備（このブロックは書かれたとおりに実行し、`| tail` などのパイプを付けない。付けると終了コードが隠れて判定を誤る）
    ```bash
    rm -rf /tmp/coco-quiz /tmp/coco-quiz-work && mkdir -p /tmp/coco-quiz-work
    git clone --depth 20 https://github.com/sfc-gh-hwatari/coco-quiz.git /tmp/coco-quiz
    cd /tmp/coco-quiz
    git config user.name "coco-quiz-bot"
    git config user.email "216523290+sfc-gh-hwatari@users.noreply.github.com"
-   git config credential.https://github.com.helper '!f() { test "$1" = get || exit 0; echo "username=${GH_TOKEN_USERNAME:-x-access-token}"; echo "password=${GH_TOKEN}"; }; f'
-   test -n "$GH_TOKEN" && echo GH_TOKEN_PRESENT
+   git config credential.https://github.com.helper '!f() { test "$1" = get || exit 0; echo "username=x-access-token"; echo "password=${GITHUB_PAT_TOKEN:-$GH_TOKEN}"; }; f'
+   test -n "${GITHUB_PAT_TOKEN:-$GH_TOKEN}" && echo GH_TOKEN_PRESENT
    git push --dry-run origin main && echo PUSH_AUTH_OK
    python3 -c "import cryptography" 2>/dev/null || python3 -m pip install --quiet cryptography || python3 -m pip install --quiet --user cryptography || python3 -m pip install --quiet --break-system-packages cryptography
    python3 tools/crypto_box.py check
    test -n "$QUIZ_DENYLIST" && echo DENYLIST_PRESENT
    ```
-   CHECK_OK、GH_TOKEN_PRESENT、PUSH_AUTH_OK、DENYLIST_PRESENT のどれかが出ない場合は、手順9の失敗報告をして終了する（GH_TOKEN の値は表示しない）。
+   CHECK_OK、GH_TOKEN_PRESENT、PUSH_AUTH_OK、DENYLIST_PRESENT のどれかが出ない場合は、手順9の失敗報告をして終了する（トークンの値は表示しない）。
 
 2. 素材を集める（3つとも実行する。どれかが失敗しても残りは続ける。各コマンドが最後に出す JSON を控えておく）
    ```bash
