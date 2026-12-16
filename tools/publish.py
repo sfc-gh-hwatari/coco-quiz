@@ -13,6 +13,7 @@ import hashlib
 import ipaddress
 import json
 import os
+import random
 import re
 import sys
 import unicodedata
@@ -116,7 +117,8 @@ def _str(value, lo: int, hi: int) -> str | None:
     return value if lo <= len(value) <= hi else None
 
 
-def check_question(q, scanner: Scanner, domains: list[str], min_difficulty: int = 1) -> tuple[dict | None, list[str]]:
+def check_question(q, scanner: Scanner, domains: list[str], min_difficulty: int = 1,
+                   balance: dict | None = None) -> tuple[dict | None, list[str]]:
     """Return a cleaned copy of the question plus every problem found."""
     errs: list[str] = []
     if not isinstance(q, dict):
@@ -179,6 +181,12 @@ def check_question(q, scanner: Scanner, domains: list[str], min_difficulty: int 
     elif qtype == "multi" and not 2 <= len(answer) < len(choices):
         errs.append("multi needs at least two answers, but not every choice")
     clean["answer"] = sorted(answer)
+    if balance and qtype == "single" and len(clean["answer"]) == 1 and len(choices) >= 3:
+        right = len(choices[clean["answer"][0]])
+        longest_other = max(len(c) for i, c in enumerate(choices) if i != clean["answer"][0])
+        if right >= longest_other * balance["max_ratio"] and right - longest_other >= balance["min_gap_chars"]:
+            errs.append(f"the answer ({right} chars) is much longer than every other choice ({longest_other} max): "
+                        "even out the choice lengths so the answer does not stand out")
 
     sources = q.get("sources")
     if not isinstance(sources, list) or not 1 <= len(sources) <= 4:
@@ -233,6 +241,18 @@ def drop_duplicates(questions: list[dict], recent: list[dict], threshold: float)
         seen.append(key)
         kept.append(q)
     return kept, dropped
+
+
+def shuffle_choices(questions: list[dict], rng: random.Random) -> None:
+    """Store choices in random order so the answer's position carries no signal."""
+    for q in questions:
+        if q["type"] == "truefalse":
+            continue
+        order = list(range(len(q["choices"])))
+        rng.shuffle(order)
+        correct = set(q["answer"])
+        q["choices"] = [q["choices"][i] for i in order]
+        q["answer"] = [pos for pos, i in enumerate(order) if i in correct]
 
 
 def assign_ids(day: str, questions: list[dict]) -> None:
@@ -291,7 +311,8 @@ def publish(args) -> tuple[int, dict]:
         raw_questions = []
     accepted = []
     for i, q in enumerate(raw_questions):
-        clean, errs = check_question(q, scanner, config["allowed_source_domains"], config.get("min_difficulty", 1))
+        clean, errs = check_question(q, scanner, config["allowed_source_domains"], config.get("min_difficulty", 1),
+                                     config.get("answer_length_balance"))
         if errs:
             report["errors"].append({"index": i, "question": str((q or {}).get("question", ""))[:60],
                                      "problems": errs})
@@ -312,6 +333,7 @@ def publish(args) -> tuple[int, dict]:
         report["error"] = f"only {len(accepted)} valid questions; need {config['min_questions']}"
         return EXIT_TOO_FEW, report
 
+    shuffle_choices(accepted, random.Random())
     assign_ids(day, accepted)
     report.update({
         "ok": True,

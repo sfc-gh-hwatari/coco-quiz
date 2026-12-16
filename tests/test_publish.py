@@ -1,6 +1,7 @@
 import copy
 import json
 import os
+import random
 import sys
 import tempfile
 import unittest
@@ -127,6 +128,13 @@ class ValidationTest(GateTestBase):
                                    dry_run=True)
         self.assertEqual(code, 0)
 
+    def test_answer_that_stands_out_by_length_is_rejected(self):
+        long_answer = "この選択肢だけが条件まで細かく書かれていて、正解だと長さで見抜けてしまう記述です"
+        self.assertIn("much longer", self.errors_for(choices=["説明 A", long_answer, "説明 C", "説明 D"]))
+        code, _ = self.run_publish(candidate([question(1, choices=["説明 A", long_answer, long_answer + "。", "説明 D"])]
+                                             + [question(i) for i in range(2, 7)]), dry_run=True)
+        self.assertEqual(code, 0)  # a distractor of similar length hides it
+
     def test_drop_invalid_keeps_the_rest(self):
         qs = [question(1, context="ACME の案件")] + [question(i) for i in range(2, 8)]
         code, report = self.run_publish(candidate(qs), dry_run=True, drop_invalid=True)
@@ -201,6 +209,21 @@ class PublishTest(GateTestBase):
         items = decrypt_recent.recent_questions(self.data, key, 30, now_jst().date())
         self.assertEqual(len(items), 6)
         self.assertEqual(items[0]["correct"], ["説明 B"])
+
+    def test_shuffled_choices_keep_the_same_answers(self):
+        qs = [question(1), question(2, type="multi", choices=["甲", "乙", "丙", "丁", "戊"], answer=[0, 3]),
+              question(3, type="truefalse", choices=["正しい", "誤り"], answer=[1])]
+        before = [(list(q["choices"]), {q["choices"][i] for i in q["answer"]}) for q in qs]
+        moved = 0
+        for seed in range(20):
+            shuffled = copy.deepcopy(qs)
+            publish.shuffle_choices(shuffled, random.Random(seed))
+            for q, (choices, correct) in zip(shuffled, before):
+                self.assertEqual(sorted(q["choices"]), sorted(choices))
+                self.assertEqual({q["choices"][i] for i in q["answer"]}, correct)
+            self.assertEqual(shuffled[2]["choices"], ["正しい", "誤り"])  # true/false keeps its fixed order
+            moved += shuffled[0]["answer"] != [1]
+        self.assertGreater(moved, 0)
 
 
 class CryptoTest(unittest.TestCase):
