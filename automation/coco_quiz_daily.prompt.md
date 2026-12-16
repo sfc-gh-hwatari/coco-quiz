@@ -30,11 +30,12 @@ You are running unattended in a Snowflake AGENT TASK; complete the task autonomo
    git config user.email "216523290+sfc-gh-hwatari@users.noreply.github.com"
    git config credential.https://github.com.helper '!f() { test "$1" = get || exit 0; echo "username=${GH_TOKEN_USERNAME:-x-access-token}"; echo "password=${GH_TOKEN}"; }; f'
    test -n "$GH_TOKEN" && echo GH_TOKEN_PRESENT
+   git push --dry-run origin main && echo PUSH_AUTH_OK
    python3 -c "import cryptography" 2>/dev/null || python3 -m pip install --quiet cryptography || python3 -m pip install --quiet --user cryptography || python3 -m pip install --quiet --break-system-packages cryptography
    python3 tools/crypto_box.py check
    test -n "$QUIZ_DENYLIST" && echo DENYLIST_PRESENT
    ```
-   CHECK_OK、GH_TOKEN_PRESENT、DENYLIST_PRESENT のどれかが出ない場合は、手順9の失敗報告をして終了する（GH_TOKEN の値は表示しない）。
+   CHECK_OK、GH_TOKEN_PRESENT、PUSH_AUTH_OK、DENYLIST_PRESENT のどれかが出ない場合は、手順9の失敗報告をして終了する（GH_TOKEN の値は表示しない）。
 
 2. 素材を集める（3つとも実行する。どれかが失敗しても残りは続ける。各コマンドが最後に出す JSON を控えておく）
    ```bash
@@ -45,6 +46,7 @@ You are running unattended in a Snowflake AGENT TASK; complete the task autonomo
    ```
 
 3. 次のファイルを読む: automation/QUIZ_RULES.md（厳守）、schema/quiz.schema.json、config/quiz_config.json、/tmp/coco-quiz-work/digest.md、/tmp/coco-quiz-work/updates.json、/tmp/coco-quiz-work/recent.json
+   （updates.json は `sources[]` の配列で、各要素の `items[]` に title / url / published / summary が入っている）
 
 4. digest に出てくる固有名詞（顧客・企業・人・案件・アカウント・デモブランド・実在するオブジェクト名など）を、英字とカナの両方で /tmp/coco-quiz-work/extra_denylist.txt に1行1語で書く。クラウドベンダー名・製品名・OSS 名は書かない。該当がなければ空ファイルにする。
 
