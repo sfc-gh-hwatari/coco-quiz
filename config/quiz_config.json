@@ -3,6 +3,7 @@
   "questions_per_day": 10,
   "mix": { "history": 6, "update": 3, "review": 1 },
   "min_questions": 5,
+  "min_difficulty": 2,
   "history": {
     "initial_lookback_days": 7,
     "max_lookback_days": 7,

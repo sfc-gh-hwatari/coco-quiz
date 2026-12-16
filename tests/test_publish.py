@@ -121,6 +121,12 @@ class ValidationTest(GateTestBase):
                                              + [question(i) for i in range(2, 7)]), dry_run=True)
         self.assertEqual(code, 0)  # empty truefalse choices get the default pair
 
+    def test_difficulty_below_minimum_is_rejected(self):
+        self.assertIn("min_difficulty", self.errors_for(difficulty=1))
+        code, _ = self.run_publish(candidate([question(1, difficulty=3)] + [question(i) for i in range(2, 7)]),
+                                   dry_run=True)
+        self.assertEqual(code, 0)
+
     def test_drop_invalid_keeps_the_rest(self):
         qs = [question(1, context="ACME の案件")] + [question(i) for i in range(2, 8)]
         code, report = self.run_publish(candidate(qs), dry_run=True, drop_invalid=True)

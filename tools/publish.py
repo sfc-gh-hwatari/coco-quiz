@@ -116,7 +116,7 @@ def _str(value, lo: int, hi: int) -> str | None:
     return value if lo <= len(value) <= hi else None
 
 
-def check_question(q, scanner: Scanner, domains: list[str]) -> tuple[dict | None, list[str]]:
+def check_question(q, scanner: Scanner, domains: list[str], min_difficulty: int = 1) -> tuple[dict | None, list[str]]:
     """Return a cleaned copy of the question plus every problem found."""
     errs: list[str] = []
     if not isinstance(q, dict):
@@ -128,6 +128,9 @@ def check_question(q, scanner: Scanner, domains: list[str]) -> tuple[dict | None
         clean[field] = q.get(field)
     if q.get("difficulty") not in (1, 2, 3):
         errs.append("difficulty must be 1, 2 or 3")
+    elif q["difficulty"] < min_difficulty:
+        errs.append(f"difficulty {q['difficulty']} is below min_difficulty {min_difficulty}: "
+                    "make the question itself harder, not just the label")
     clean["difficulty"] = q.get("difficulty")
 
     tags = q.get("tags")
@@ -288,7 +291,7 @@ def publish(args) -> tuple[int, dict]:
         raw_questions = []
     accepted = []
     for i, q in enumerate(raw_questions):
-        clean, errs = check_question(q, scanner, config["allowed_source_domains"])
+        clean, errs = check_question(q, scanner, config["allowed_source_domains"], config.get("min_difficulty", 1))
         if errs:
             report["errors"].append({"index": i, "question": str((q or {}).get("question", ""))[:60],
                                      "problems": errs})
