@@ -1,8 +1,19 @@
 {
   "version": 1,
-  "updated_at": "2026-12-27T06:37:06+09:00",
-  "history_watermark": "2026-12-27T06:33:17+09:00",
+  "updated_at": "2026-12-28T06:34:59+09:00",
+  "history_watermark": "2026-12-28T06:33:16+09:00",
   "days": [
+    {
+      "date": "2026-12-28",
+      "file": "q/2026-12-28.json.enc",
+      "v": "20261228063459",
+      "count": 5,
+      "categories": {
+        "other": 2,
+        "gcp": 1,
+        "snowflake": 2
+      }
+    },
     {
       "date": "2026-12-27",
       "file": "q/2026-12-27.json.enc",
