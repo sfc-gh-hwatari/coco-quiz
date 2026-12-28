@@ -1,8 +1,18 @@
 {
   "version": 1,
-  "updated_at": "2026-12-28T06:34:59+09:00",
-  "history_watermark": "2026-12-28T06:33:16+09:00",
+  "updated_at": "2026-12-29T06:36:26+09:00",
+  "history_watermark": "2026-12-29T06:33:16+09:00",
   "days": [
+    {
+      "date": "2026-12-29",
+      "file": "q/2026-12-29.json.enc",
+      "v": "20261229063626",
+      "count": 9,
+      "categories": {
+        "databricks": 2,
+        "snowflake": 7
+      }
+    },
     {
       "date": "2026-12-28",
       "file": "q/2026-12-28.json.enc",
